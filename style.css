@@ -1,0 +1,381 @@
+/* Prevent horizontal scrollbars and use border-box sizing so widths include padding */
+html, body { overflow-x: hidden; }
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg, #303c65 0%, #f4f6fb 100%);
+    display: flex;
+    justify-content: center; /* center the page container so left/right spacing is equal */
+    align-items: flex-start;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.quiz-container {
+    background: #ffffff;
+        padding: 8px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(18, 38, 77, 0.06);
+    width: 100%;
+    max-width: 1200px; /* allow wider content */
+    /* align container to the left inside the page (body padding still provides gap) */
+    margin: 0 auto; /* center container in viewport */
+}
+
+h1 {
+    text-align: center; /* center heading on home page */
+    color: #0f172a;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Make the home cover more colorful */
+.cover {
+    padding: 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eef2ff 0%, #f0f7ff 40%, #fff7ed 100%);
+    box-shadow: 0 10px 30px rgba(14,42,78,0.06);
+}
+
+.hero-text {
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+.hero-text h1 { font-size: 24px; margin: 0; color: #0b1220; }
+.hero-sub { color: #334155; font-size: 14px; }
+
+/* Give cards a brighter, varied palette on the home page */
+.cards-grid { padding: 12px 6px; }
+.cards-grid .card { text-align: left; color: #0b1220; }
+.cards-grid .card h4 { color: #06253a; }
+.cards-grid .card p { color: rgba(3,27,60,0.8); }
+
+/* per-card nth-child variants removed in favor of unified green card style below */
+.cards-grid .card { border: none; box-shadow: 0 12px 30px rgba(14,42,78,0.08); }
+
+/* Make all home cards use a consistent bluish palette */
+.cards-grid .card {
+    background: linear-gradient(135deg, #eaf4ff 0%, #bfdcff 60%, #7fb3ff 100%) !important;
+    color: #042a52; /* deep slate blue for text */
+}
+.cards-grid .card h4 { color: #042a52; }
+.cards-grid .card p { color: rgba(4,42,82,0.85); }
+
+/* Make the home heading stand out */
+.quiz-container > h1 { font-size: 28px; letter-spacing: -0.2px; }
+
+h2, h3 { color: #395a88; }
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Week box styling */
+.week-box {
+    /* bluish styling for week containers; make the whole box scrollable so header & controls scroll with questions */
+    border: 1px solid rgba(59,130,246,0.28); /* soft blue border */
+    padding: 8px 18px 18px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background: linear-gradient(180deg, #f5f9ff 0%, #eaf4ff 60%); /* soft blue gradient */
+    box-shadow: 0 8px 20px rgba(59,130,246,0.04);
+    /* limit the week box height and allow internal vertical scrolling */
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+/* Keep the week content centered within the quiz container */
+.week-box {
+    max-width: 1000px; /* wider week area */
+    /* center week box inside container so equal left/right space */
+    margin: 0 auto 20px auto;
+}
+
+.week-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.week-header h3 { margin: 0; }
+
+/* Questions list: centered container, left-aligned content */
+.questions-list {
+    /* questions flow inside the week box which is the scrolling container */
+    padding-right: 8px;
+    width: 100%;
+    max-width: 920px; /* wider question column */
+    margin: 0 auto; /* center questions inside the week box */
+    box-sizing: border-box;
+}
+
+.question-text { text-align: left; max-width: 760px; margin: 6px 0; }
+.options-container { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.option-label { display: block; width: 100%; max-width: 880px; text-align: left; margin: 0; }
+
+.week-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    /* align controls to the left since only submit remains */
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: 920px; /* match .questions-list width */
+    margin: 12px auto 0 auto; /* center the controls block under questions */
+}
+
+/* Submit button styling: larger, colorful, prominent CTA */
+.submit-week-btn {
+    padding: 12px 22px;
+    font-size: 1rem;
+    background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%); /* teal -> blue */
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(59,130,246,0.16);
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+.submit-week-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(59,130,246,0.20);
+    filter: brightness(1.03);
+}
+.submit-week-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(59,130,246,0.14);
+}
+.submit-week-btn:disabled {
+    background: #cbd5e1;
+    color: #ffffff;
+    cursor: not-allowed;
+    box-shadow: none;
+    filter: none;
+}
+
+.week-result { margin-top: 12px; }
+.week-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e6eefc;
+    border-radius: 8px;
+    color: #0f172a;
+    font-weight: 600;
+}
+
+/* Back to home button styling */
+.back-home-btn {
+    display: block;
+    /* make the button span the question column and be a clear CTA */
+    width: 100%;
+    max-width: 920px; /* match question column */
+    margin: 16px auto;
+    padding: 12px 18px;
+    background: linear-gradient(90deg, #10b981 0%, #16a34a 100%); /* green gradient */
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);
+    cursor: pointer;
+}
+.back-home-btn:hover {
+    /* keep the CTA visible on hover: darker green gradient and white text */
+    background: linear-gradient(90deg, #0ea46f 0%, #138a43 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 185, 129, 0.16);
+}
+
+/* Cover selector styling */
+.cover { display: block; margin-bottom: 18px; }
+.cover label { font-weight: 600; margin-right: 8px; }
+.cover select { padding: 8px 10px; border-radius: 8px; border: 1px solid #e6eefc; }
+.cover button { padding: 8px 12px; border-radius: 8px; border: none; background-color: #3b82f6; color: white; cursor: pointer; }
+.cover button:hover { background-color: #2563eb; }
+
+/* Hero and cards */
+.hero { display: flex; flex-direction: column; gap: 18px; margin-bottom: 12px; align-items: center; }
+.hero-text h1 { margin: 0; font-size: 28px; }
+.hero-sub { color: #64748b; margin-top: 6px; }
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.card {
+    background: linear-gradient(135deg, #ffffff, #f8fbff);
+    border: 1px solid rgba(59,130,246,0.08);
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(14, 42, 78, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card { cursor: pointer; }
+.card:focus { outline: none; box-shadow: 0 14px 36px rgba(14,42,78,0.12); transform: translateY(-6px); }
+.card h4 { margin: 0 0 6px 0; font-size: 16px; }
+.card p { margin: 0; color: #475569; font-size: 0.9em; }
+.card .card-actions { margin-top: 12px; display:flex; justify-content:flex-end }
+.card .card-actions button { padding: 8px 12px; font-size: 0.9em; border-radius:8px; border:none; background:#2563eb; color:#fff; cursor:pointer }
+.card .card-actions button:hover { background:#1e40af }
+
+.cover-controls { display:flex; gap:10px; align-items:center; margin-top:8px }
+
+.option-label {
+    /* subtle light bluish background for options */
+    background: linear-gradient(180deg, #f0f6ff 0%, #f8fbff 100%);
+    padding: 12px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border 0.12s ease, background 120ms ease;
+    border: 1px solid #dbeafe; /* soft blue border */
+}
+.option-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59,130,246,0.06);
+    border-color: #bfdbfe;
+}
+
+/* Hide the default radio button */
+.option-input { display: none; }
+
+/* Style for selected option */
+.option-input:checked + .option-label {
+    background-color: #e6f0ff;
+    border-color: #3b82f6;
+    font-weight: 600;
+    transform: translateY(-1px);
+}
+
+/* feedback states for options after submit */
+.option-label.correct {
+    background-color: #dcfce7; /* light green */
+    border-color: #16a34a;
+    font-weight: 700;
+}
+.option-label.incorrect {
+    background-color: #fff1f2; /* light red */
+    border-color: #ef4444;
+    color: #9b1c1c;
+    opacity: 1;
+}
+.option-input:checked + .option-label.incorrect {
+    /* ensure checked wrong options do not keep the blue selected style */
+    background-color: #fff1f2 !important;
+    border-color: #ef4444 !important;
+    color: #9b1c1c !important;
+}
+.option-input:checked + .option-label.correct {
+    /* ensure checked correct options stay green */
+    background-color: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #065f46 !important;
+}
+/* unanswered / de-emphasized options for questions left blank */
+.option-label.unanswered {
+    background-color: #eef4ff; /* light bluish neutral for unanswered */
+    border-color: #dbeafe;
+    color: #64748b;
+    opacity: 0.95;
+}
+.question-feedback.fb-correct { color: #065f46; font-weight: 600; }
+.question-feedback.fb-incorrect { color: #991b1b; font-weight: 600; }
+.question-feedback.fb-unanswered { color: #334155; font-weight: 600; }
+.question-feedback {
+    margin-top: 8px;
+    font-size: 0.95em;
+    color: #334155;
+}
+/* Inline badge that appears next to an option after submit */
+.inline-badge {
+    display: inline-block;
+    margin-left: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 0.78em;
+    font-weight: 700;
+    vertical-align: middle;
+}
+.inline-badge.correct-badge {
+    background-color: #dcfce7; /* light green */
+    color: #065f46;
+    border: 1px solid #16a34a33;
+}
+.inline-badge.incorrect-badge {
+    background-color: #fff1f2; /* light red */
+    color: #9b1c1c;
+    border: 1px solid #ef444433;
+}
+.inline-badge.unanswered-badge {
+    background-color: #eef2ff; /* light blue/neutral */
+    color: #1e293b; /* dark slate */
+    border: 1px solid #c7d2fe33;
+}
+
+.controls { display: flex; justify-content: space-between; margin-top: 30px; }
+.controls button, #results button {
+    padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; background-color: #3b82f6; color: white; font-size: 16px; transition: background-color 0.2s;
+}
+.controls button:hover, #results button:hover { background-color: #2563eb; }
+.controls button:disabled { background-color: #cbd5e1; cursor: not-allowed; }
+
+/* Review Styling */
+.review-item { padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+.correct-answer { background-color: #e6ffe6; border-left: 5px solid #16a34a; }
+.incorrect-answer { background-color: #fff0f0; border-left: 5px solid #ef4444; }
+
+.review-question { font-weight: 600; margin-bottom: 6px; }
+.review-details { margin-top: 6px; font-size: 0.95em; }
+.review-correct { color: #16a34a; font-weight: 700; }
+.review-user-answer { color: #ef4444; }
+
+/* card hover */
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(14,42,78,0.08); }
+
+/* small progress bar in card */
+.card .progress { height: 8px; background: #eef2ff; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+.card .progress > i { display: block; height: 100%; background: linear-gradient(90deg,#60a5fa,#3b82f6); width: 0%; transition: width 220ms ease; }
+
+/* responsive tweaks */
+@media (min-width: 900px) {
+    .hero { flex-direction: row; align-items: center; justify-content: center }
+    /* hide the empty hero text so the cards align to the left of the container */
+    .hero-text { display: none; }
+    .cards-grid { max-width: 100%; }
+}
+
+/* Force a 4-column grid on wide viewports so 12 cards form 3 rows x 4 columns */
+@media (min-width: 1100px) {
+    .cards-grid { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 1fr; }
+}
+.cards-grid { justify-items: center; justify-content: center; }
+.card { width: 100%; max-width: 220px; text-align: center; }
+
+/* Mobile adjustments: make the question area and controls wider on small screens */
+@media (max-width: 600px) {
+    body { padding: 20px 12px; }
+    .quiz-container { padding: 18px; }
+    .week-box { padding: 12px 12px 18px 12px; margin: 12px 6px; }
+    /* Allow the questions list to use most of the viewport width on small screens */
+    .questions-list {
+        max-width: none;
+        width: calc(100% - 12px);
+        padding-right: 6px;
+        margin: 0 auto;
+    }
+    .question-text { max-width: 100%; }
+    .option-label { max-width: 100%; padding: 14px; }
+    .week-controls { max-width: none; width: calc(100% - 12px); margin: 12px 6px 0 6px; }
+    .back-home-btn { max-width: none; width: calc(100% - 12px); margin: 12px 6px; }
+    .card { max-width: 100%; }
+}
